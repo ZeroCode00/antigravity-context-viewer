@@ -73,6 +73,9 @@ function buildRenderer(options = {}) {
   const heatmap = readVerifiedRendererSource(effSrcDir, 'heatmap.js').trim();
   const dashboardGrid = readVerifiedRendererSource(effSrcDir, 'dashboard-grid.js').trim();
   const nextPrompt = readVerifiedRendererSource(effSrcDir, 'next-prompt.js').trim();
+  const quickCommands = fs.existsSync(path.join(effSrcDir, 'quick-commands.js'))
+    ? readVerifiedRendererSource(effSrcDir, 'quick-commands.js').trim()
+    : '';
   const contextSettingsUi = readVerifiedRendererSource(effSrcDir, 'context-settings-ui.js').trim();
   const hostSettings = readVerifiedRendererSource(effSrcDir, 'host-settings.js').trim();
   const effComposerGlowDir = fs.existsSync(path.join(effSrcDir, 'composer-glow.js')) ? effSrcDir : srcDir;
@@ -155,6 +158,7 @@ function buildRenderer(options = {}) {
     .replace('  /* @INSERT_DROPDOWN_MODULE */', () => dropdown)
     .replace('  /* @INSERT_DASHBOARD_GRID_MODULE */', () => dashboardGrid)
     .replace('  /* @INSERT_NEXT_PROMPT_MODULE */', () => nextPrompt)
+    .replace('  /* @INSERT_QUICK_COMMANDS_MODULE */', () => quickCommands)
     .replace('  /* @INSERT_CONTEXT_SETTINGS_UI_MODULE */', () => contextSettingsUi)
     .replace('  /* @INSERT_HOST_SETTINGS_MODULE */', () => hostSettings)
     .replace('  /* @INSERT_COMPOSER_GLOW_MODULE */', () => composerGlow)

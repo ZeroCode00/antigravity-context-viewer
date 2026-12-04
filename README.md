@@ -15,6 +15,7 @@
 - **费用参考.** 根据已记录用量提供 API 预估费用和订阅对比. 不代表实际订阅扣费.
 - **语言与外观.** 插件面板支持简体中文. 繁体中文和 English. 支持主题及配色调整.
 - **可选增强.** 提供客户端汉化. 免 TUN 本地代理. 提示词档位和中文会话标题等设置. 按平台及客户端能力提供支持.
+- **快捷指令与分支对话按钮.** 在输入框上方提供「分支对话 (`/btw`)」主按钮与「`/ 常用指令`」下拉菜单，无需背诵斜杠指令，点击即自动填入并聚焦编辑器（保留已有草稿且防重复写入）.
 - **CLI 和更新.** 从顶栏启动已安装的 Antigravity CLI. 支持在插件面板检查更新. 安装器提供备份和完整性校验及还原.
 
 上下文设置的实际效果取决于模型和客户端及服务端限制. 不代表所有模型都能无限扩容. 模型设置列表用于配置上下文. 不会替代客户端切换实际聊天模型.
@@ -32,6 +33,17 @@
 
 - **插件面板三语言**：面板内置 **简体中文**、**繁體中文**、**English** 即时切换与持久保存，覆盖全部页签、图表、价格账单与系统增强页（`src/renderer/i18n.js`）。
 - **客户端语言与授权说明**：桌面端界面语言支持切换 **简体中文** 或 **英文原版**. Antigravity 界面汉化基于 [Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)（采用本地工具包 Release `v2.34.0`）, 感谢 aabbWei 与 antigravity-cn-community 贡献者. 完整 MIT 许可证与版权声明见随包附带的 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). 因外部繁体词典仓库 `qqxpee/antigravity2-cn` 未声明开源许可证, 本版本未内置客户端繁體词典, 繁體中文选项仅作用于插件自身面板.
+
+## 快捷指令与分支对话按钮
+
+为减少记忆原生斜杠指令的负担，本分支在对话输入框（`.surface-composer`）上方新增了独立的快捷指令按钮栏（实现见 [`src/renderer/quick-commands.js`](src/renderer/quick-commands.js)，单测见 [`meter-quick-commands.test.js`](meter-quick-commands.test.js)）：
+
+- **「分支对话」主按钮（`/btw`）**：
+  - 输入框为空时：点击自动聚焦并填入 `/btw `，输入问题回车即可打开官方原生 **Side Question** 旁路分支标签页（在标签页内点击官方 `Promote to Conversation` 可直接转为独立新会话）。
+  - 输入框已有草稿时：点击自动在草稿最前面补上 `/btw `，保留已输入内容，重复点击不会重复写入（已针对 Lexical 富文本编辑器做防双写处理）。
+- **「`/ 常用指令 ▾`」快捷菜单**：
+  - 点击展开悬浮菜单，内置常用原生指令及中文说明：`/btw`（分支对话）、`/plan`（规划模式）、`/compact`（压缩上下文）、`/boost`（深度模式）、`/grill-me`（需求访谈）、`/schedule`（定时任务）、`/goal`（长程目标）、`/teamwork`（多智能体协作）、`/learn`（沉淀规则）。
+  - 点击任意一项即可自动填入输入框并收起菜单，支持点击空白处或按 `Esc` 关闭。
 
 ---
 

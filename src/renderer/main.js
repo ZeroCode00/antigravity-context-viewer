@@ -20220,6 +20220,7 @@
   }
 
   function renderComposerStatusBar() {
+    if (typeof syncQuickCommandBars === 'function') syncQuickCommandBars();
     const csbBar = el('composer-status-bar');
     if (!csbBar) return;
     if (state.route && (state.latest || state.scan || state.sessionCalls?.length)) {
@@ -36396,6 +36397,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
   /* @INSERT_HEATMAP_MODULE */
   /* @INSERT_DASHBOARD_GRID_MODULE */
   /* @INSERT_NEXT_PROMPT_MODULE */
+  /* @INSERT_QUICK_COMMANDS_MODULE */
   /* @INSERT_CONTEXT_SETTINGS_UI_MODULE */
   /* @INSERT_HOST_SETTINGS_MODULE */
   /* @INSERT_COMPOSER_GLOW_MODULE */
@@ -58292,6 +58294,7 @@ if (typeof dismissNextPromptSuggestion === 'function') dismissNextPromptSuggesti
       hideTurnFooterHoverCardImmediate();
       cleanupLegacyModelPickerArtifacts();
       if (typeof disposeNextPrompt === 'function') disposeNextPrompt();
+      if (typeof disposeQuickCommandBar === 'function') disposeQuickCommandBar();
       disposeRadialTopLayer();
       clearSessionScrollGuardPostTimers();
       clearAuxSelfHealTimer();
@@ -58328,6 +58331,7 @@ if (typeof dismissNextPromptSuggestion === 'function') dismissNextPromptSuggesti
   syncSessionStatusPillControlsUi();
   try { syncSessionStatusPill(); } catch { }
   if (typeof bindNextPromptComposerListeners === 'function') bindNextPromptComposerListeners();
+  if (typeof initQuickCommandBar === 'function') initQuickCommandBar();
   applyStaticPanelTranslations(shadow);
   if (radialShadow) {
     applyStaticPanelTranslations(radialShadow);
